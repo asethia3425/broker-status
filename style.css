@@ -1,0 +1,70 @@
+:root {
+    --primary: #0f172a;
+    --accent: #22c55e;
+    --sidebar-w: 260px;
+}
+
+body { margin: 0; font-family: 'Inter', sans-serif; background: #f8fafc; }
+.hidden { display: none !important; }
+
+/* Auth Layout */
+.auth-container { height: 100vh; display: flex; justify-content: center; align-items: center; background: var(--primary); }
+.auth-card { background: white; padding: 40px; border-radius: 12px; width: 380px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+.auth-card input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; }
+.toggle-text { font-size: 13px; margin-top: 20px; color: #64748b; }
+.toggle-text span { color: var(--accent); cursor: pointer; font-weight: bold; }
+
+/* Sidebar Layout */
+#main-app { display: flex; height: 100vh; }
+.sidebar { width: var(--sidebar-w); background: var(--primary); color: white; display: flex; flex-direction: column; }
+.nav-menu { list-style: none; padding: 20px 0; flex-grow: 1; margin: 0; }
+.nav-menu li { padding: 15px 25px; cursor: pointer; display: flex; align-items: center; gap: 15px; border-left: 4px solid transparent; }
+.nav-menu li:hover { background: rgba(255,255,255,0.05); }
+.active-nav { background: rgba(255,255,255,0.1); border-left-color: var(--accent) !important; }
+
+.content-area { flex-grow: 1; padding: 30px; overflow-y: auto; }
+.content-header { font-size: 22px; font-weight: bold; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
+
+.btn-primary { width: 100%; background: var(--accent); color: white; border: none; padding: 14px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 15px; }
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    margin: 15px 0;
+    overflow: hidden;
+}
+
+.prefix {
+    background: #f1f5f9;
+    padding: 12px;
+    border-right: 1px solid #ddd;
+    font-weight: bold;
+    color: #475569;
+}
+
+#phone-number {
+    border: none;
+    margin: 0;
+}
+
+.otp-input {
+    letter-spacing: 12px;
+    font-size: 24px;
+    text-align: center;
+    font-weight: bold;
+}
+
+#recaptcha-container {
+    margin: 10px 0;
+}
+
+.btn-link {
+    background: none;
+    border: none;
+    color: #3b82f6;
+    margin-top: 15px;
+    cursor: pointer;
+    font-size: 14px;
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrainBroker Pro | Secure Access</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="auth-screen" class="auth-container">
+        <div class="auth-card">
+            <h2><i class="fa-solid fa-wheat-awn"></i> GrainBroker Pro</h2>
+            
+            <div id="login-view">
+                <input type="tel" id="login-phone" placeholder="Phone Number">
+                <input type="password" id="login-pw" placeholder="Password">
+                <button onclick="handleLogin()" class="btn-primary">Login</button>
+                <p class="toggle-text">New broker? <span onclick="toggleAuth('signup')">Create Account</span></p>
+            </div>
+
+            <div id="signup-view" class="hidden">
+                <div id="signup-step-1">
+                    <input type="text" id="reg-name" placeholder="Full Name">
+                    <input type="tel" id="reg-phone" placeholder="Phone (with +91)">
+                    <input type="password" id="reg-pw" placeholder="Create Password">
+                    <div id="recaptcha-container"></div>
+                    <button onclick="sendRegistrationOTP()" class="btn-primary">Send OTP</button>
+                </div>
+                                
+                <div id="signup-step-2" class="hidden">
+                    <p>Enter OTP sent to your phone</p>
+                    <input type="number" id="reg-otp" placeholder="6-digit OTP">
+                    <button onclick="verifyAndCreateAccount()" class="btn-primary">Verify & Register</button>
+                </div>
+                <p class="toggle-text">Already have an account? <span onclick="toggleAuth('login')">Login</span></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-app" class="hidden">
+        <aside class="sidebar">
+            <div class="sidebar-header"><h3>GB Pro</h3></div>
+            <ul class="nav-menu">
+                <li onclick="showView('add-client')" id="nav-add-client"><i class="fa-solid fa-users"></i> Add Client</li>
+                <li onclick="showView('new-booking')" id="nav-new-booking"><i class="fa-solid fa-plus-circle"></i> New Booking</li>
+                <li onclick="showView('history')" id="nav-history"><i class="fa-solid fa-list-check"></i> History</li>
+            </ul>
+            <div class="sidebar-footer">
+                <span id="user-display"></span>
+                <button onclick="handleLogout()" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+            </div>
+        </aside>
+
+        <main class="content-area">
+            <div id="view-title" class="content-header">Dashboard</div>
+            <div id="app-root"></div>
+        </main>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
